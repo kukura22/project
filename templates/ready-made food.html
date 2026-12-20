@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Готовая еда продуктового магазина "Пятёрочка"</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ready-made food.css') }}">
+</head>
+<body>
+  <h1>Готовая еда продуктового магазина "Пятёрочка"</h1>
+  <hr>
+  <h2>Готовая еда</h2>
+
+  {% if db_error %}
+      <p class="error">{{ db_error }}</p>
+  {% elif products %}
+      <ul>
+      {% for product in products %}
+          <li>
+              <a href="{{ product.image_url }}">{{ product.assortiment }}</a>
+              — {{ product.price }} руб.
+          </li>
+      {% endfor %}
+      </ul>
+      <p>Всего товаров: {{ products|length }}</p>
+  {% else %}
+      <p>В разделе пока нет товаров.</p>
+  {% endif %}
+
+  <p><a href="main">Перейти на Главную</a></p>
+
+  <hr>
+  <footer>
+      <p>2026 Продуктовый магазин "Пятерочка"</p>
+  </footer>
+</body>
+</html>

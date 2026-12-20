@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Профиль — Пятёрочка</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+  <h1>Личный кабинет</h1>
+  {% include "nav.html" %}
+  <main class="auth-card profile-card">
+    <h2>Здравствуйте, {{ user.name }}!</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    <form method="post" action="{{ url_for('profile') }}">
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text" maxlength="120" required value="{{ user.name }}">
+      <label for="email">Email (нельзя изменить)</label>
+      <input id="email" type="email" value="{{ user.email }}" disabled>
+      <label for="phone">Телефон</label>
+      <input id="phone" name="phone" type="tel" maxlength="32" autocomplete="tel" value="{{ user.phone or '' }}" placeholder="+7 900 000-00-00">
+      <button type="submit">Сохранить изменения</button>
+    </form>
+    <p class="muted">Данные профиля загружаются из базы данных.</p>
+    <form method="post" action="{{ url_for('logout') }}">
+      <button class="secondary" type="submit">Выйти из аккаунта</button>
+    </form>
+  </main>
+  <footer>© 2026 Продуктовый магазин «Пятёрочка»</footer>
+</body>
+</html>

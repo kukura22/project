@@ -1,0 +1,13 @@
+<nav>
+  <a href="{{ url_for('main') }}">Главная</a>
+  <a href="{{ url_for('catalog') }}">Каталог</a>
+  {% if logged_user %}
+    <a href="{{ url_for('profile') }}">Профиль</a>
+    <form class="nav-logout" method="post" action="{{ url_for('logout') }}">
+      <button type="submit">Выйти</button>
+    </form>
+  {% else %}
+    <a href="{{ url_for('register') }}">Регистрация</a>
+    <a href="{{ url_for('login') }}">Вход</a>
+  {% endif %}
+</nav>

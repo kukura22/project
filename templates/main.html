@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <title>Продуктовый магазин - "Пятёрочка"</title>
+</head>
+<body>
+  <h1>Продуктовый магазин "Пятёрочка"</h1>
+
+  {% include "nav.html" %}
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}{% endwith %}
+  <hr>
+
+  <h2>Добро пожаловать!</h2>
+  <p>У нас — свежие продукты каждый день.</p>
+
+  <h3>Хиты продаж:</h3>
+  <ul>
+    <li>Молоко — 95 руб.</li>
+    <li>Хлеб "Бородинский" — 120 руб.</li>
+    <li>Яйца 10 шт. — 150 руб.</li>
+    <li>Рис — 155 руб.</li>
+    <li>Макароны — 90 руб.</li>
+    <li>Пельмени — 275 руб.</li>
+  </ul>
+
+  <p><a href="catalog">Перейти в каталог</a></p>
+
+  <hr>
+  <footer>
+    <p>2026 Продуктовый магазин "Пятерочка"</p>
+  </footer>
+</body>
+</html>

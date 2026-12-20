@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — Пятёрочка</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+  <h1>Регистрация</h1>
+  {% include "nav.html" %}
+  <main class="auth-card">
+    <h2>Создать аккаунт</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    <form method="post" action="{{ url_for('register') }}">
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text" maxlength="120" autocomplete="name" required value="{{ request.form.get('name', '') }}">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="255" autocomplete="email" required value="{{ request.form.get('email', '') }}">
+      <label for="password">Пароль (минимум 6 символов)</label>
+      <input id="password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+      <label for="password_repeat">Повторите пароль</label>
+      <input id="password_repeat" name="password_repeat" type="password" minlength="6" autocomplete="new-password" required>
+      <button type="submit">Зарегистрироваться</button>
+    </form>
+    <p>Уже есть аккаунт? <a href="{{ url_for('login') }}">Войдите</a></p>
+  </main>
+  <footer>© 2026 Продуктовый магазин «Пятёрочка»</footer>
+</body>
+</html>

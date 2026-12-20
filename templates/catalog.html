@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/catalog.css') }}">
+    <title>Каталог магазина — «Пятёрочка»</title>
+</head>
+<body>
+    <h1>Каталог магазина «Пятёрочка»</h1>
+
+    {% include "nav.html" %}
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}{% endwith %}
+
+    <hr>
+
+    <h2>Все продукты нашего магазина</h2>
+    <h3>Вся продукция</h3>
+
+    {% if db_error %}
+        <p class="error">{{ db_error }}</p>
+    {% elif products %}
+        <ul>
+            {% for product in products %}
+                <li>
+                    <a href="{{ product.image_url }}">{{ product.assortiment }}</a>
+                    — {{ product.price }} руб.
+                </li>
+            {% endfor %}
+        </ul>
+        <p>Всего товаров: {{ products|length }}</p>
+    {% else %}
+        <p>В каталоге пока нет товаров.</p>
+    {% endif %}
+
+    <p><a href="{{ url_for('main') }}">Перейти на Главную</a></p>
+
+    <hr>
+    <footer>
+        <p>2026 Продуктовый магазин «Пятёрочка»</p>
+    </footer>
+</body>
+</html>
